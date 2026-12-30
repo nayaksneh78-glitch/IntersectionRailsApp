@@ -347,6 +347,20 @@ ActiveRecord::Base.transaction do
 
   end
 
+  admin_email = ENV["ADMIN_EMAIL"] || "admin@example.com"
+  admin_password = ENV["ADMIN_PASSWORD"]
+  if admin_password
+    raise "ADMIN_PASSWORD cannot be blank" if admin_password.empty?
+
+    admin_user = AdminUser.find_or_create_by!(email: admin_email) do |user|
+      user.password = admin_password
+    end
+    puts "Active Admin user available: #{admin_user.email}"
+  elsif ENV.key?("ADMIN_EMAIL")
+    raise "Set ADMIN_PASSWORD when ADMIN_EMAIL is provided"
+  else
+    puts "Active Admin user not seeded; set ADMIN_PASSWORD to create admin@example.com."
+  end
 
   # ==========================================
   # 5. FINAL COUNTS

@@ -14,9 +14,9 @@ ruby bin/rails server
 
 Open http://localhost:3000 for the guest guide and http://localhost:3000/admin for Active Admin. Bookmark `/properties/<id>` on an iPad assigned to one property. A single property automatically opens from the home page.
 
-To preview the guide with optional demo data, set `DEMO_DATA=1` and run `ruby bin/rails db:seed`. The production catalogue starts empty until operators add records or an API client imports them.
+To preview the guide with optional demo data, set `DEMO_DATA=1` and run `ruby bin/rails db:seed`. The production catalogue starts empty until operators add records or an API client imports them. To create the default `admin@example.com` operator during seeding, set `ADMIN_PASSWORD` in the shell environment before running `ruby bin/rails db:seed`. The seed does not change the password of an existing operator.
 
-To create an operator, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the shell environment and run `ruby bin/rails intersection:create_admin`. There is no default account. In PowerShell, set variables using `$env:ADMIN_EMAIL = "operator@example.com"`. Remove the password environment variable once the account is created.
+To create a custom operator, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the shell environment and run `ruby bin/rails intersection:create_admin`. No account is created unless you explicitly run this task or seed with `ADMIN_PASSWORD`. In PowerShell, set variables using `$env:ADMIN_EMAIL = "operator@example.com"`. Remove the password environment variable once the account is created.
 
 ## Configure a database
 
