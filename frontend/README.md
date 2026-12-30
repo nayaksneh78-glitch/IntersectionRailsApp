@@ -11,7 +11,7 @@ React + Vite frontend for the guest-facing Rails views. It lives next to the Rai
 
 ## Production
 
-Run `npm run build` and deploy the generated `dist/` directory. Serve the frontend and Rails API on the same origin, with a reverse proxy forwarding `/api/v1` to Rails and SPA routes falling back to `index.html`. The default API base is `/api/v1`; set `VITE_API_BASE_URL` at build time if the API is mounted elsewhere. The Rails API does not configure cross-origin browser access, so use a same-origin reverse proxy unless CORS is deliberately configured by the deployment.
+Run `npm run build` and deploy the generated `dist/` directory. The repository-root Render Blueprint builds this static site separately from Rails and configures `VITE_API_ORIGIN` from the Rails service URL. The Rails API permits cross-origin GET requests only for its public `/api/v1` endpoints; writes still require the bearer token and are not enabled for browser cross-origin access. For other deployments, set `VITE_API_ORIGIN` to the Rails service origin or use `VITE_API_BASE_URL` for a full same-origin API path.
 
 ## API access
 

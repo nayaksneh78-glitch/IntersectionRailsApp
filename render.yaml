@@ -1,0 +1,51 @@
+services:
+  - type: web
+    name: intersectionrailsapp-api
+    runtime: ruby
+    plan: free
+    region: oregon
+    rootDir: InterSection
+    buildCommand: bundle install && bundle exec rails assets:precompile
+    startCommand: bundle exec rails db:prepare && bundle exec rails db:seed && bundle exec rails server -b 0.0.0.0 -p $PORT
+    healthCheckPath: /
+    envVars:
+      - key: RAILS_ENV
+        value: production
+      - key: RAILS_SERVE_STATIC_FILES
+        value: "true"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: intersectionrailsapp-db
+          property: connectionString
+      - key: SECRET_KEY_BASE
+        generateValue: true
+      - key: INTERSECTION_API_TOKEN
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@example.com
+      - key: ADMIN_PASSWORD
+        sync: false
+
+  - type: web
+    name: intersectionrailsapp-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: "/*"
+        destination: /index.html
+    envVars:
+      - key: NODE_VERSION
+        value: 22.12.0
+      - key: VITE_API_ORIGIN
+        fromService:
+          name: intersectionrailsapp-api
+          type: web
+          envVarKey: RENDER_EXTERNAL_URL
+
+databases:
+  - name: intersectionrailsapp-db
+    plan: free
+    region: oregon

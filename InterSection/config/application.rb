@@ -15,6 +15,12 @@ module InterSection
     config.load_defaults 7.2
     config.generators.system_tests = nil
     config.filter_parameters += %i[password token authorization]
+    config.middleware.insert_before 0, Rack::Cors do
+      allow do
+        origins "*"
+        resource "/api/v1/*", headers: :any, methods: %i[get head options]
+      end
+    end
 
     # Avoid collisions when Windows processes replace the same asset cache file.
     if Gem.win_platform?

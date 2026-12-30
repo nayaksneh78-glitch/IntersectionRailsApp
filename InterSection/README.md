@@ -18,6 +18,12 @@ To preview the guide with optional demo data, set `DEMO_DATA=1` and run `ruby bi
 
 To create a custom operator, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the shell environment and run `ruby bin/rails intersection:create_admin`. No account is created unless you explicitly run this task or seed with `ADMIN_PASSWORD`. In PowerShell, set variables using `$env:ADMIN_EMAIL = "operator@example.com"`. Remove the password environment variable once the account is created.
 
+## Deploy a public demo on Render
+
+The repository-root `render.yaml` Blueprint deploys the React guide, Rails API, and a PostgreSQL database. Push the repository to GitHub, create a new Blueprint in the Render Dashboard, and select this repository. When prompted, provide a unique `ADMIN_PASSWORD`; the Blueprint generates the Rails signing secret and API token, then seeds the sample catalog and default Active Admin operator.
+
+Use the static frontend service URL to showcase the guide and the Rails service URL plus `/admin` to manage it. Free web services can sleep after 15 minutes of inactivity, and free PostgreSQL databases expire after 30 days. This setup is for demos, not production; use paid services and backups for persistent use.
+
 ## Configure a database
 
 Development defaults to SQLite. Set `DATABASE_URL` to connect to an existing PostgreSQL or SQLite database. The migrations expect the application table names to be available. If the database already contains matching tables or similar data, compare its schema and reconcile migration history against a copy before running `db:migrate` on it. Test uses its own database by default and can be configured via `TEST_DATABASE_URL`.

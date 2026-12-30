@@ -38,6 +38,8 @@ The JSON fixture includes property addresses, neighbourhood map pins, place desc
 - **Rails (`InterSection/`)** stores properties, neighbourhoods, property assignments, categories, tags, and city gems. It provides the original server-rendered guest guide, Active Admin for managing the catalog, and a paginated JSON API. API reads are public and include unpublished records. Write requests require a bearer token. [Rails setup and API documentation](./InterSection/README.md)
 - **React (`frontend/`)** recreates the guest guide in TypeScript with Vite. It reads the Rails API and applies publication rules in the UI. Guests can pick or switch properties, filter by category, tag, or neighbourhood, and open place details and Google Maps links. Vite proxies API requests to Rails during development. [Frontend setup and deployment](./frontend/README.md)
 
+For a public demo, deploy the Rails API, PostgreSQL database, and React guide from the repository-root Render Blueprint. See the [Render demo instructions](./InterSection/README.md#deploy-a-public-demo-on-render).
+
 ## Run locally
 
 Start Rails from the repository root.

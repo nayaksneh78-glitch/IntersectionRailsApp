@@ -1,5 +1,6 @@
-// const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "/api/v1").replace(/\/+$/, "");
-const API_BASE_URL = "/api/v1";
+const API_BASE_URL = import.meta.env.VITE_API_ORIGIN
+  ? `${import.meta.env.VITE_API_ORIGIN.replace(/\/+$/, "")}/api/v1`
+  : (import.meta.env.VITE_API_BASE_URL ?? "/api/v1").replace(/\/+$/, "");
 const PER_PAGE = 100;
 
 interface CollectionResponse<T> {

@@ -14,13 +14,23 @@ RSpec.describe "Import API" do
   it "allows unauthenticated reads, including unpublished records" do
     gem = create(:city_gem, published: false)
 
-    get "/api/v1/city_gems"
+    get "/api/v1/city_gems", headers: { "Origin" => "https://demo.example" }
     expect(response).to have_http_status(:ok)
+    expect(response.headers["Access-Control-Allow-Origin"]).to eq("*")
     expect(response.parsed_body.fetch("data").pluck("id")).to include(gem.id)
 
     get "/api/v1/city_gems/#{gem.id}"
     expect(response).to have_http_status(:ok)
     expect(response.parsed_body.dig("data", "published")).to be(false)
+  end
+
+  it "does not allow cross-origin writes" do
+    options "/api/v1/properties", headers: {
+      "Origin" => "https://demo.example",
+      "Access-Control-Request-Method" => "POST",
+    }
+
+    expect(response.headers["Access-Control-Allow-Origin"]).to be_nil
   end
 
   it "requires a valid token for writes" do
