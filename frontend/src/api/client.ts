@@ -1,4 +1,5 @@
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "/api/v1").replace(/\/+$/, "");
+// const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "/api/v1").replace(/\/+$/, "");
+const API_BASE_URL = "/api/v1";
 const PER_PAGE = 100;
 
 interface CollectionResponse<T> {
@@ -17,7 +18,10 @@ interface ApiErrorResponse {
 }
 
 async function request<T>(path: string): Promise<T> {
-  const response = await fetch(`${API_BASE_URL}/${path}`);
+  const url = `${API_BASE_URL}/${path}`;
+  console.log("Fetching API:", url);
+
+  const response = await fetch(url);
   if (!response.ok) {
     let message = `API request failed (${response.status})`;
     try {

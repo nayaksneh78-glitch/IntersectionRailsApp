@@ -50,7 +50,7 @@ export function PropertyGuidePage() {
         />
         <section aria-labelledby="places-title" className="listing">
           <div className="listing-heading">
-            <h2 id="places-title">Places to explore</h2>
+            <h2 id="places-title">Places to explore </h2>
             <span>{visibleGems.length} {visibleGems.length === 1 ? "place" : "places"}</span>
           </div>
           {visibleGems.length ? (

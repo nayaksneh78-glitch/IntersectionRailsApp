@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { googleMapsUrl } from "../api/guide";
 import type { GuideGem } from "../types";
+import images from "../assets/images.png";
 
 interface CityGemCardProps {
   gem: GuideGem;
@@ -19,7 +20,13 @@ export function CityGemCard({ gem, propertyId }: CityGemCardProps) {
           src={gem.image}
         />
       )}
-      {!gem.image && <div aria-hidden="true" className="card-image" />}
+      {!gem.image && <img
+          alt=""
+          className="card-image"
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          src={images}
+        />}
       <div className="card-body">
         <p className="eyebrow">{gem.category.title} · {gem.neighbourhood.title}</p>
         <h3>
