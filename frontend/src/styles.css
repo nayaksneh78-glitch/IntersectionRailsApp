@@ -54,7 +54,7 @@ select { width: 100%; background: var(--white); color: var(--ink); }
 .listing-heading span { color: var(--muted); font-size: .9rem; }
 h2 { font-size: 2.4rem; }
 h3 { font-size: 2rem; line-height: 1.08; }
-.cards { padding: 0; margin: 16px 0 44px; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 16px; }
+.cards { padding: 0; margin: 16px 0 44px; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 283px)); gap: 16px; }
 .card { border-radius: 18px; border: 1px solid var(--line); overflow: hidden; background: var(--white); display: flex; flex-direction: column; }
 .city-gem-card { width: 283px; max-width: 100%; height: 430px; }
 .card-image, .detail-image { display: block; width: 100%; object-fit: cover; aspect-ratio: 16 / 10; background: #e1e4d7; }
