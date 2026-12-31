@@ -16,3 +16,5 @@ group :development, :test do
   gem "rspec-rails", "~> 7.1"
   gem "factory_bot_rails", "~> 6.5"
 end
+
+gem "active_admin_theme", "~> 3.3"

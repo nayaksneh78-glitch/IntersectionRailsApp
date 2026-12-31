@@ -1,2 +1,90 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&display=swap");
 @import "active_admin/mixins";
 @import "active_admin/base";
+
+$skinMainFirstColor: #203f31;
+$skinMainSecondColor: #e7e2bc;
+$skinBorderRadius: 10px;
+$skinBorderWindowColor: #e8e6dd;
+
+$skinPageBgColor: #f7f5ee;
+$skinPageBgColorDark: #17231b;
+$skinSurfaceColor: #fffdf7;
+$skinSurfaceColorDark: #223128;
+$skinSurface2Color: #efede4;
+$skinSurface2ColorDark: #2d3e32;
+$skinSurfaceHoverColor: #f3f1e8;
+$skinSurfaceHoverColorDark: #354a3b;
+$skinSelectedRowColor: #e6eadf;
+$skinSelectedRowColorDark: #405f49;
+$skinTextColor: #252e25;
+$skinTextColorDark: #f7f5ee;
+$skinTextMutedColor: #4f5e51;
+$skinTextMutedColorDark: #bbc7b8;
+$skinBorderColor: #dedfd3;
+$skinBorderColorDark: #405447;
+$skinInputBgColor: #fffdf7;
+$skinInputBgColorDark: #1b2920;
+$skinInputBorderColor: #dedfd3;
+$skinInputBorderColorDark: #526b59;
+
+$skinMenuPillColor: #40684e;
+$skinMenuPillTextColor: #fffdf7;
+$skinMenuPanelColor: #203f31;
+$skinMenuTextColor: #fffdf7;
+$skinMenuItemHoverColor: #40684e;
+$skinMenuItemHoverTextColor: #fffdf7;
+$skinTitleBarColor: #203f31;
+$skinTitleBarBorderColor: #40684e;
+$skinPanelHeaderColor: #efede4;
+$skinPanelHeaderColorDark: #2d3e32;
+$skinPanelHeaderTextColor: #203f31;
+$skinPanelHeaderTextColorDark: #f7f5ee;
+$skinButtonColor: #203f31;
+$skinButtonColorDark: #315b48;
+$skinAccentColor: #976820;
+$skinAccentColorDark: #d3b369;
+$skinLinkColor: #315b48;
+$skinLinkColorDark: #c4dfc9;
+$skinActiveTabTextColor: #315b48;
+$skinActiveTabTextColorDark: #e7e2bc;
+$skinTabInactiveColor: #f7f5ee;
+$skinTabInactiveColorDark: #17231b;
+$skinInactiveTabTextColor: #4f5e51;
+$skinInactiveTabTextColorDark: #bbc7b8;
+
+@import "wigu/active_admin_theme";
+
+body {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+}
+
+#header h1.site_title,
+#title_bar h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+@media (max-width: 600px) {
+  body.logged_out #content_wrapper {
+    box-sizing: border-box;
+    width: calc(100% - 24px);
+  }
+
+  body.logged_out #login form fieldset li label {
+    display: block;
+    float: none;
+    width: auto;
+  }
+
+  body.logged_out #login form fieldset input[type="text"],
+  body.logged_out #login form fieldset input[type="email"],
+  body.logged_out #login form fieldset input[type="password"] {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  body.logged_out #login form fieldset.buttons {
+    margin-left: 0;
+  }
+}
