@@ -12,7 +12,7 @@ ruby bin/rails db:prepare
 ruby bin/rails server
 ```
 
-Open http://localhost:3000 for the guest guide and http://localhost:3000/admin for Active Admin. Bookmark `/properties/<id>` on an iPad assigned to one property. A single property automatically opens from the home page.
+Open http://localhost:3000/admin for Active Admin. The Rails root redirects there, and the retired Rails guest-page routes are unavailable. Run the React guide from `frontend/` as described in the repository README.
 
 To preview the guide with optional demo data, set `DEMO_DATA=1` and run `ruby bin/rails db:seed`. The production catalogue starts empty until operators add records or an API client imports them. To create the default `admin@example.com` operator during seeding, set `ADMIN_PASSWORD` in the shell environment before running `ruby bin/rails db:seed`. The seed does not change the password of an existing operator.
 
